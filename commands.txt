@@ -1,0 +1,11 @@
+run-server: lein ring server
+
+run-server-without-browser: lein ring server-headless
+
+run-testes: lein midje
+
+run-testes-with-files-used: lein cloverage --runner :midje
+
+run-testes-with-filter: lein midje :filters aceitacao
+
+run-testes-without-filter: lein midje :filter -aceitacao

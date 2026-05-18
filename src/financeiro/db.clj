@@ -22,5 +22,8 @@
   (let [colecao-atualizada (swap! registros conj transacao)]
     (merge {:id (count colecao-atualizada)} transacao)))
 
+(defn transacoes-do-tipo [tipo]
+  (filter #(= tipo (:tipo %)) (transacoes)))
+
 (defn limpar []
   (reset! registros []))

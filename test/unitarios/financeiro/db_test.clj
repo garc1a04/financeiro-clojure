@@ -1,5 +1,5 @@
 (ns financeiro.db-test
-  (:require [midje.sweet :refer :all]
+  (:require [midje.sweet :refer [facts fact before against-background]]
             [financeiro.db :refer :all]))
 
 (facts "Guarda uma transação num átomo"
@@ -31,3 +31,24 @@
                                  (registrar {:valor 200 :tipo "despesa"})
                                  (registrar {:valor 1000 :tipo "receita"})
                                  (saldo) => 808)))
+
+
+
+(def transacoes-aleatorias '({:valor 2 :tipo "despesa"}
+                             {:valor 10 :tipo "receita"}
+                             {:valor 200 :tipo "despesa"}
+                             {:valor 1000 :tipo "receita"}))
+
+(facts "filtra transações por tipo"
+       (against-background
+        [(before :facts [(limpar)
+                         (doseq [transacao transacoes-aleatorias]
+                           (registrar transacao))])]
+        (fact "encontra apenas as receitas"
+              (transacoes-do-tipo "receita")
+              => '({:valor 10 :tipo "receita"}
+                   {:valor 1000 :tipo "receita"}))
+        (fact "encontra apenas as despesas"
+              (transacoes-do-tipo "despesa")
+              => '({:valor 2 :tipo "despesa"}
+                   {:valor 200 :tipo "despesa"}))))

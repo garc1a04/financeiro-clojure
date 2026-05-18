@@ -1,6 +1,7 @@
 (ns financeiro.auxiliares
   (:require [ring.adapter.jetty :refer [run-jetty]]
             [financeiro.handler :refer [app]]
+            [cheshire.core :as json]
             [clj-http.client :as http]))
 
 (def servidor (atom nil))
